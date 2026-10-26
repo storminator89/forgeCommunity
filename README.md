@@ -17,6 +17,8 @@ German interface.
 
 ![ForgeCommunity landing page in light mode, introducing learning, community, knowledge, projects, members and events](artifacts/redesign/all-pages-desktop/route-sweep.pw.ts-every-Ap-5d5d2--app-page-tsx-render-light--desktop-chromium/page-tsx-light.png)
 
+Project background and more software: [ForgeIdeas by Patrick Meyhöfer](https://forgeideas.de/).
+
 ## Product gallery
 
 ForgeCommunity brings learning, knowledge sharing and community activity into
