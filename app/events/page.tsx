@@ -511,13 +511,13 @@ function ScopedEvents({ session, sessionStatus }: {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <AppHeader>
           <div className="app-header-row">
-            <h1 className="app-header-title flex items-center gap-2"><CalendarIcon className="h-5 w-5 shrink-0" aria-hidden="true" />Events</h1>
+            <h1 className="app-header-title flex items-center gap-2">Events</h1>
             <div className="app-header-actions"><ThemeToggle /><UserNav /></div>
           </div>
         </AppHeader>
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <div className="fc-page-container">
-          <HeroBanner title="Events" description="Entdecke spannende Events, Webinare und Community-Treffen." icon={CalendarIcon} className="fc-events-hero" action={isAdmin ? <Button onClick={handleOpenAddDialog}><Plus className="h-4 w-4" aria-hidden="true" />Event erstellen</Button> : undefined}><div className="fc-calendar-art" aria-hidden="true"><CalendarDays /></div></HeroBanner>
+          <HeroBanner title="Veranstaltungskalender" icon={CalendarIcon} className="fc-events-hero" action={isAdmin ? <Button onClick={handleOpenAddDialog}><Plus className="h-4 w-4" aria-hidden="true" />Event erstellen</Button> : undefined} />
           <div className="fc-events-controls mb-5 flex flex-wrap items-center justify-between gap-4">
             <div role="group" aria-label="Kalenderansicht" className="grid max-w-full grid-cols-3 gap-1 rounded-xl border bg-card p-1">
               <Button variant={view === 'month' ? 'default' : 'ghost'} size="sm" aria-pressed={view === 'month'} onClick={() => setView('month')}><CalendarDays className="mr-1 h-4 w-4" aria-hidden="true" />Monat</Button>
@@ -572,7 +572,7 @@ function ScopedEvents({ session, sessionStatus }: {
           <aside aria-label="Event-Filter und Kalenderhinweise" className="fc-events-aside space-y-5">
             <section className="fc-surface p-5 sm:p-6" aria-labelledby="event-filter-title"><h2 id="event-filter-title" className="mb-5 flex items-center gap-3 font-semibold"><SlidersHorizontal className="h-5 w-5 text-primary" aria-hidden="true" />Event-Filter</h2><div className="space-y-4"><div><label htmlFor="event-category-sidebar" className="mb-2 block text-sm font-medium">Kategorie</label>{categorySelect('event-category-sidebar')}</div><div><label htmlFor="event-period" className="mb-2 block text-sm font-medium">Zeitraum</label><Select value={periodFilter} onValueChange={setPeriodFilter}><SelectTrigger id="event-period"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">Alle Events</SelectItem><SelectItem value="upcoming">Ab heute</SelectItem><SelectItem value="past">Vergangene Events</SelectItem></SelectContent></Select></div><Button type="button" variant="ghost" className="justify-start px-0 text-primary" disabled={!hasFilters} onClick={resetFilters}><RotateCcw className="h-4 w-4" aria-hidden="true" />Filter zurücksetzen</Button></div></section>
             <section className="fc-surface p-5 sm:p-6" aria-labelledby="event-next-title"><h2 id="event-next-title" className="flex items-center gap-3 font-semibold"><CalendarDays className="h-5 w-5 text-primary" aria-hidden="true" />Dein nächster Termin</h2>{upcomingEvents[0] ? <><p className="mt-4 text-sm font-medium">{upcomingEvents[0].title}</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{format(eventCalendarDate(upcomingEvents[0]), 'dd. MMMM yyyy', { locale: de })}<br />{eventStartTime(upcomingEvents[0])} ({upcomingEvents[0].timezone})</p><Button type="button" variant="link" className="mt-3 px-0" onClick={event => handleOpenUpcomingEvent(upcomingEvents[0], event.currentTarget)}>Termin ansehen<ArrowRight className="h-4 w-4" aria-hidden="true" /></Button></> : <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Aktuell ist kein kommender Termin für deine Auswahl geplant.</p>}</section>
-            <section className="fc-surface p-5 sm:p-6"><h2 className="flex items-center gap-3 font-semibold"><Download className="h-5 w-5 text-primary" aria-hidden="true" />In deinen Kalender übernehmen</h2><p className="mt-4 text-sm leading-relaxed text-muted-foreground">Öffne einen Termin und lade seine Kalenderdatei herunter. Sie lässt sich in deinem eigenen Kalender öffnen.</p></section>
+            <details className="border-t pt-4"><summary className="cursor-pointer rounded-md py-2 text-sm font-medium focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Kalenderexport</summary><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Lade im Termin die Kalenderdatei herunter und öffne sie in deinem Kalender.</p></details>
           </aside></div></div>
         </main>
       </div>

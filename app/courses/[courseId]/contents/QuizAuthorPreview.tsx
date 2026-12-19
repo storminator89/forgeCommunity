@@ -38,7 +38,7 @@ function publicAuthorQuestion(question: QuizQuestion, courseId: string): Learner
 
 /** Author-only rehearsal. No request, score, pass, or completion callback exists. */
 export function QuizAuthorPreview(props: QuizAuthorPreviewProps) {
-  return <QuizAuthorPreviewState key={JSON.stringify(props.content)} {...props} />;
+  return <QuizAuthorPreviewState key={JSON.stringify([props.courseId, props.content, props.singleQuestion ? props.activeQuestionId : null])} {...props} />;
 }
 
 function QuizAuthorPreviewState({ content, courseId, disabled = false, activeQuestionId, singleQuestion = false }: QuizAuthorPreviewProps) {
@@ -71,6 +71,7 @@ function QuizAuthorPreviewState({ content, courseId, disabled = false, activeQue
   if (publicQuestions.length !== questions.length) return <p role="alert" className="text-sm text-destructive">Prüfe die Bilddetails im Editor. Die Vorschau zeigt keine unvollständig geprüften Antwortbilder.</p>;
   const question = publicQuestions[index];
   const goToQuestion = (nextIndex: number) => {
+    setShowSolutions(false);
     pendingNavigationFocus.current = true;
     setQuestionIndex(Math.max(0, Math.min(questions.length - 1, nextIndex)));
   };
@@ -89,7 +90,7 @@ function QuizAuthorPreviewState({ content, courseId, disabled = false, activeQue
       </div>}
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="ghost" size="sm" className="min-h-11" disabled={disabled} aria-pressed={showSolutions} onClick={() => setShowSolutions(value => !value)}>{showSolutions ? 'Lösung ausblenden' : 'Autorenlösung anzeigen'}</Button>
-        <Button type="button" variant="ghost" size="sm" className="min-h-11" disabled={disabled || !Object.keys(answers).length} onClick={() => setAnswers({})}>Antworten zurücksetzen</Button>
+        <Button type="button" variant="ghost" size="sm" className="min-h-11" disabled={disabled || !Object.keys(answers).length} onClick={() => { setAnswers({}); setShowSolutions(false); }}>Antworten zurücksetzen</Button>
       </div>
       {showSolutions && authorQuestion && <div className="space-y-2 rounded-lg border border-dashed p-3 text-sm" aria-label={`Autorenlösung für Frage ${index + 1}`}>
         <p className="font-medium">Nur für die Bearbeitung: Lösung</p>

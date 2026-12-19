@@ -159,7 +159,7 @@ export default function KnowledgeBase() {
 
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <div className="fc-page-container mx-auto w-full max-w-[1440px]">
-          <HeroBanner title="Wissen, das weiterbringt." description="Entdecke Artikel, teile Erfahrungen und finde Antworten aus der Community." icon={PageBannerIcon} action={<Button asChild><Link href="/knowledgebase/new-article"><Plus className="h-4 w-4" aria-hidden="true" />Neuer Artikel</Link></Button>} />
+          <HeroBanner title="Wissensbibliothek" icon={PageBannerIcon} action={<Button asChild><Link href="/knowledgebase/new-article"><Plus className="h-4 w-4" aria-hidden="true" />Neuer Artikel</Link></Button>} />
             <div className="fc-filter-surface flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-5">
               <div className="min-w-0 flex-1">
                 <label htmlFor="kb-search" className="mb-2 block text-sm font-medium">Artikel suchen</label>

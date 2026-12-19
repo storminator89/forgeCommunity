@@ -178,7 +178,7 @@ function SearchPageShell({ children }: { children: React.ReactNode }) {
 
         <main id="page-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto">
           <div className="fc-page-container mx-auto max-w-4xl space-y-6">
-            <HeroBanner title="Was möchtest du entdecken?" description="Durchsuche Kurse, Wissen, Menschen und Ideen aus der Community." icon={PageBannerIcon} />
+            <HeroBanner title="Community durchsuchen" icon={PageBannerIcon} />
             {children}
           </div>
         </main>
@@ -602,14 +602,14 @@ function SearchPageForViewer({
                   <div role="status" className="border-t border-border py-10 text-center">
                     <Search aria-hidden="true" className="mx-auto mb-4 h-10 w-10 text-muted-foreground" />
                     <h2 className="mb-2 text-lg font-semibold text-foreground">
-                      {!searchTerm.trim() ? 'Geben Sie einen Suchbegriff ein' : searchTerm.trim().length < 2 ? 'Mindestens zwei Zeichen eingeben' : 'Keine Ergebnisse gefunden'}
+                      {!searchTerm.trim() ? 'Was suchst du?' : searchTerm.trim().length < 2 ? 'Mindestens zwei Zeichen eingeben' : 'Keine Ergebnisse gefunden'}
                     </h2>
-                    {searchTerm.trim().length >= 2 && <p className="text-sm text-muted-foreground">Versuchen Sie es mit anderen Suchbegriffen oder wählen Sie eine andere Kategorie.</p>}
+                    {searchTerm.trim().length >= 2 && <p className="text-sm text-muted-foreground">Versuche einen anderen Begriff oder eine andere Kategorie.</p>}
                   </div>
                 ) : (
                         <>
                           <h2 className="mb-2 text-lg font-semibold text-foreground">Ergebnisse <span className="ml-1 text-sm font-normal text-muted-foreground">({(activeTab === 'all' ? results.length : totalResults).toLocaleString('de-DE')})</span></h2>
-                          {activeTab === 'all' && <p className="mb-4 text-sm text-muted-foreground">Bis zu fünf Treffer je Kategorie. Für weitere Ergebnisse eine Kategorie wählen.</p>}
+                          {activeTab === 'all' && <p className="mb-4 text-sm text-muted-foreground">Bis zu fünf Treffer pro Kategorie.</p>}
                           <ol className="divide-y divide-border border-y border-border">
                           {results.map((result) => {
                             const href = getResultHref(result);

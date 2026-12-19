@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, Check, Lightbulb, LockKeyhole, MessageCircle, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, Lightbulb, LockKeyhole, MessageCircle } from 'lucide-react';
 import { FriendlyMotionToggle, useFriendlyMotion } from '@/components/community/FriendlyMotion';
 import { MissionGoalTrail, MissionIllustration } from './MissionVisuals';
 import styles from './friendly-missions.module.css';
@@ -324,9 +324,9 @@ export function SpaceMissionDetail({ spaceId, missionId, viewerId, invitationId 
     <div className="mt-4">
       <p ref={feedbackRef} id={feedbackId} tabIndex={-1} role={actionError ? 'alert' : 'status'} data-feedback={Boolean(feedback && !actionError)} className={`${styles.confirmed} text-sm leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${actionError ? 'text-destructive' : 'text-muted-foreground'}`}>{actionError || feedback}</p>
       <section aria-labelledby="mission-goal" className={`${styles.surface} ${styles.goalPanel} mt-4`}>
-        <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="mission-goal" className="text-lg font-semibold">Das gemeinsame Ziel</h2><span className={styles.pill}><Users size={14} aria-hidden="true" /> Gemeinsam</span></div>
+        <h2 id="mission-goal" className="text-lg font-semibold">Das gemeinsame Ziel</h2>
         <MissionGoalTrail progress={mission.progress} />
-        <p className={styles.goalStatus} role="status">{mission.progress.complete ? <Check size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}{mission.progress.complete ? 'Gemeinsam weitergedacht. Das aktuelle Ziel ist erreicht.' : 'Das gemeinsame Ziel ist noch offen.'}</p>
+        <p className={styles.goalStatus} role="status">{mission.progress.complete ? <Check size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}{mission.progress.complete ? 'Das aktuelle Ziel ist erreicht.' : 'Das gemeinsame Ziel ist noch offen.'}</p>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Kein Wissensnachweis. Kein Einfluss auf deinen Kursfortschritt.</p>
         <details className={`${styles.disclosure} mt-1`}><summary>So funktioniert das Ziel</summary>
           <p>Zwei verschiedene Personen teilen je eine Erkenntnis. Eine Person baut auf der Erkenntnis einer anderen auf.</p>

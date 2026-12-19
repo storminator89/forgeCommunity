@@ -425,11 +425,11 @@ export default function OAuthConfigurationForm() {
   }
 
   return <div className="space-y-6">
-    <header className="flex flex-wrap items-start justify-between gap-4">
+    <header className="fc-detail-header flex flex-wrap items-start justify-between gap-4">
       <div className="space-y-2">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Administration</div>
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Anmeldung &amp; SSO</h1>
-        <p className="max-w-3xl text-sm text-muted-foreground">Google und OpenID Connect für diese Installation einrichten. Hauptanwendung und Sites verwalten ihre Konfiguration getrennt.</p>
+        <p className="max-w-3xl text-sm text-muted-foreground">Diese Einstellungen gelten nur für diese Installation.</p>
       </div>
       <Button type="button" variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal text-left" disabled={loading || saving} onClick={() => void loadConfiguration()}>
         <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
@@ -443,16 +443,13 @@ export default function OAuthConfigurationForm() {
     </div>
     {error && <p role="alert" className="rounded-xl border border-destructive/50 p-4 text-sm text-destructive">{error}</p>}
 
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><KeyRound className="h-5 w-5" aria-hidden="true" /> Einmalige Server-Einrichtung</CardTitle>
-        <CardDescription>Diese Voraussetzungen werden außerhalb dieser Oberfläche eingerichtet.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3 text-sm text-muted-foreground">
+    <details className="rounded-2xl border bg-card px-5 py-2 text-sm">
+      <summary className="font-semibold"><KeyRound className="mr-2 inline h-4 w-4" aria-hidden="true" />Einmalige Server-Einrichtung</summary>
+      <div className="space-y-3 pb-3 text-muted-foreground">
         <p>Die Administration der Bereitstellung muss OAUTH_CONFIG_ENCRYPTION_KEY als externen Host-Schlüssel hinterlegen, die freigegebene Datenbankstruktur bereitstellen und die öffentliche Basis-URL konfigurieren. Auf Sites ist zusätzlich OAUTH_STATE_SECRET erforderlich.</p>
         <p>Hier werden keine Host-Schlüssel geändert, keine Datenbankmigrationen ausgeführt und keine serverseitigen Betriebsfreigaben gesetzt. Schlüsselwerte gehören nicht in dieses Formular.</p>
-      </CardContent>
-    </Card>
+      </div>
+    </details>
 
     {configuration && draft && <>
       <section aria-label="Aktueller Serverstatus" className="rounded-2xl border bg-card p-5">

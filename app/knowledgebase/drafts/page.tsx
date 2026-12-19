@@ -154,7 +154,7 @@ function AccountDrafts({ accountId, status }: { accountId: string | null; status
 
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <div className="fc-page-container mx-auto w-full max-w-5xl">
-          <HeroBanner title="Deine Ideen nehmen Form an." description="Schreibe in Ruhe weiter und veröffentliche, wenn dein Artikel bereit ist." icon={PageBannerIcon} action={newArticleLink} />
+          <HeroBanner title="Schreibtisch" icon={PageBannerIcon} action={newArticleLink} />
 
 
             <div className="fc-filter-bar fc-filter-surface grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
@@ -177,7 +177,7 @@ function AccountDrafts({ accountId, status }: { accountId: string | null; status
               </DropdownMenu>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-baseline justify-between gap-2 border-b pb-4">
+            <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 border-b pb-4">
               <h2 className="text-xl font-semibold tracking-tight">Meine Entwürfe</h2>
               <p role="status" className="text-sm tabular-nums text-muted-foreground">{filteredAndSortedDrafts.length} {filteredAndSortedDrafts.length === 1 ? 'Entwurf' : 'Entwürfe'}</p>
             </div>

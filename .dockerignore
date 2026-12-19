@@ -25,3 +25,6 @@ data/
 *.db-wal
 *.sqlite
 *.sqlite3
+
+# Separate Cloudflare deployment target
+sites/

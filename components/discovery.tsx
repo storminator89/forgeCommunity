@@ -4,12 +4,12 @@ import { cn } from '@/lib/utils';
 
 /** Shared discovery header. Actions keep their own permissions and handlers. */
 export function HeroBanner({ title, description, icon: Icon, action, children, className }: {
-  title: string; description: string; icon?: LucideIcon; action?: ReactNode;
+  title: string; description?: string; icon?: LucideIcon; action?: ReactNode;
   children?: ReactNode; className?: string;
 }) {
   return <section className={cn('fc-hero', className)} aria-label={title}>
     {Icon && <div className="fc-hero-icon"><Icon aria-hidden="true" /></div>}
-    <div className="fc-hero-copy"><h2>{title}</h2><p>{description}</p></div>
+    <div className="fc-hero-copy"><h2>{title}</h2>{description && <p>{description}</p>}</div>
     {action && <div className="fc-hero-action">{action}</div>}
     {children}
   </section>;

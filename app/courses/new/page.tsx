@@ -1,7 +1,5 @@
 'use client'
 
-import { SurfaceCard } from '@/components/discovery';
-import { Lightbulb, FileCheck2 } from 'lucide-react';
 import { AppShell, AppHeader } from '@/components/app-shell';
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -128,7 +126,7 @@ function CourseComposer({ session }: { session: Session | null }) {
         </AppHeader>
         <main id="page-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-7 sm:px-6 sm:pt-10 lg:px-8">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1"><Link href="/courses" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:rounded-sm">← Zur Kursübersicht</Link><Link href="/courses/authoring" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:rounded-sm">Meine Kursentwürfe</Link></div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1"><Link href="/courses" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:rounded-sm">Zur Kursübersicht</Link><Link href="/courses/authoring" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:rounded-sm">Meine Kursentwürfe</Link></div>
             <div className="mt-3 border-b pb-7">
               <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">Der Entwurf ist für Lernende erst nach deiner ausdrücklichen Veröffentlichung sichtbar.</p>
             </div>
@@ -190,7 +188,12 @@ function CourseComposer({ session }: { session: Session | null }) {
                 </div>
                 </fieldset>
               </form>
-              <aside className="space-y-4 lg:sticky lg:top-6" aria-label="Hinweise zum Kursentwurf"><SurfaceCard className="p-5"><Lightbulb className="mb-3 h-6 w-6 text-primary" aria-hidden="true" /><h2 className="font-semibold">Ein guter Kurs beginnt mit einer Idee.</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Wähle einen klaren Titel und eine passende Kategorie. Inhalte und ein Titelbild ergänzt du anschließend im Autorenarbeitsplatz.</p></SurfaceCard><SurfaceCard className="p-5"><FileCheck2 className="mb-3 h-6 w-6 text-primary" aria-hidden="true" /><h2 className="font-semibold">Vom Entwurf zum Kurs</h2><ol className="mt-4 list-decimal space-y-3 pl-4 text-sm leading-relaxed text-muted-foreground"><li>Kursentwurf anlegen</li><li>Inhalte und Kursbild ergänzen</li><li>Kurs prüfen und veröffentlichen</li></ol></SurfaceCard></aside>
+              <aside aria-label="Hinweise zum Kursentwurf" className="lg:sticky lg:top-6">
+                <details className="rounded-xl border bg-card p-5">
+                  <summary className="cursor-pointer rounded-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Nach dem Anlegen</summary>
+                  <ol className="mt-4 list-decimal space-y-3 pl-4 text-sm leading-relaxed text-muted-foreground"><li>Kursentwurf anlegen</li><li>Inhalte und Kursbild ergänzen</li><li>Kurs prüfen und veröffentlichen</li></ol>
+                </details>
+              </aside>
             </div>
           </div>
         </main>

@@ -3,11 +3,10 @@
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
 /* Hallmark · genre: editorial · macrostructure: conversation workbench · design-system: design.md · designed-as-app */
 
-import { HeroBanner, PageContainer, CommunityLandscape } from '@/components/discovery';
+import { PageContainer } from '@/components/discovery';
 import { AppShell, AppHeader } from '@/components/app-shell';
 import { useState, useEffect, useRef, useSyncExternalStore, useCallback } from 'react'
 import Link from 'next/link'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { PageState } from '@/components/page-state'
 import type { Session } from 'next-auth'
 import { useSession } from 'next-auth/react'
@@ -15,7 +14,7 @@ import { Button } from "@/components/ui/button"
 import { UserNav, useSignInHref } from "@/components/user-nav"
 import { Sidebar } from "@/components/Sidebar"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { PlusCircle } from 'lucide-react'
+import { SquarePen, MessagesSquare } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 
@@ -354,7 +353,7 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <AppHeader>
           <div className="app-header-row">
-            <div className="app-header-title"><h1>Community</h1><p className="mt-1 text-sm text-muted-foreground">Austauschen. Lernen. Gemeinsam wachsen.</p></div>
+            <div className="app-header-title"><h1>Community</h1></div>
             <div className="app-header-actions">
               <ThemeToggle />
               <UserNav />
@@ -367,9 +366,6 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
             {session?.user?.id && session.user.role === 'USER' && <FirstActionGuide userId={session.user.id} />}
             <div className="fc-community-layout">
               <section aria-labelledby="community-feed-title" className="min-w-0">
-                <HeroBanner title="Gemeinsam mehr erreichen." description="Stelle Fragen, teile Wissen, diskutiere Ideen und vernetze dich mit anderen Mitgliedern." className="fc-community-hero"><CommunityLandscape /></HeroBanner>
-                <PersonalProgressDashboard rewards={rewards} contributions={contributions}
-                  isSignedIn={!!session?.user?.id} role={session?.user?.role} />
                 {notification && (
                   <div className={`sticky top-0 z-10 mb-3 rounded-lg border bg-card px-4 py-3 text-sm font-medium ${notification.type === 'success' ? 'border-success/30 text-success' : 'border-destructive/30 text-destructive'}`}
                     role={notification.type === 'error' ? 'alert' : 'status'}>
@@ -386,11 +382,8 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
                       aria-label="Neuen Beitrag erstellen"
                       onClick={openComposer}
                     >
-                      <Avatar className="h-10 w-10 shrink-0"><AvatarImage src={session?.user?.image || ''} alt="" /><AvatarFallback className="bg-coral-highlight text-coral-highlight-foreground">{session?.user?.name?.[0] || 'F'}</AvatarFallback></Avatar>
-                      <span className="fc-composer-prompt min-w-0 [overflow-wrap:anywhere]">
-                        Beitrag schreiben{session?.user?.name ? `, ${session.user.name.split(' ')[0]}` : ''}
-                      </span>
-                      <span className="fc-composer-action"><PlusCircle className="h-4 w-4" aria-hidden="true" />Beitrag schreiben</span>
+                      <span className="studio-question">Was beschäftigt dich?</span>
+                      <span className="fc-composer-action"><SquarePen className="h-4 w-4" aria-hidden="true" />Beitrag schreiben</span>
                     </motion.button>
                   ) : (
                     <PostForm
@@ -408,8 +401,10 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
                   )}
                 </AnimatePresence>
 
+                <div className="studio-feed-tools">
                 <TopicNavigation key={isEditing ? 'composing' : 'browsing'} selected={topic} onSelect={onSelectTopic} disabled={isEditing || isMutating} topicHref={topicHref} />
                 <FeedFilters filters={filters} topic={topic} disabled={isEditing || isMutating} onChange={onSelectFilters} onClear={onClearFilters} />
+                </div>
                 {navigationBlocked && <p className="mt-2 text-sm text-muted-foreground" role="status">{hasCommentDraft ? 'Sende oder leere deinen Kommentarentwurf, bevor du die Filter wechselst.' : 'Der Filterwechsel wurde angehalten. Schließe zuerst deinen Entwurf oder warte auf die laufende Aktion.'}</p>}
 
                 <div className="mt-4">
@@ -463,13 +458,13 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
                     </div>}
 
                     {localPosts.length === 0 && !isLoading && !postsLoadError && (
-                      <div className="border-t py-12 text-center" role="status">
-                        <PlusCircle className="mx-auto mb-4 h-8 w-8 text-muted-foreground" aria-hidden="true" />
+                      <div className="studio-state py-10 text-center" role="status">
+                        <MessagesSquare className="mx-auto mb-4 h-8 w-8 text-primary" aria-hidden="true" />
                         <h3 className="text-lg font-semibold text-foreground">{nextCursor ? 'Keine passenden Beiträge in der geladenen Liste' : 'Keine Beiträge gefunden'}</h3>
                         {(topic || filters.mine || filters.unanswered) ? <>
                           <p className="mt-2 text-sm text-muted-foreground">{nextCursor ? 'Lade weitere Beiträge oder setze die Filter zurück.' : <>Keine sichtbaren Beiträge passen zu den ausgewählten Filtern{topic ? ` im Thema „${topic}“` : ''}.</>}</p>
                           <Button type="button" variant="outline" className="mt-5" disabled={isEditing || isMutating} onClick={onClearFilters}>Alle Filter zurücksetzen</Button>
-                        </> : <Button type="button" variant="outline" className="mt-5" onClick={openComposer}>Beitrag schreiben</Button>}
+                        </> : null}
                       </div>
                     )}
                   </div>
@@ -477,6 +472,8 @@ function Community({ session, topic, filters, onSelectTopic, onSelectFilters, on
               </section>
 
 <aside aria-label="Deine Community im Überblick" className="fc-community-aside">
+                <PersonalProgressDashboard rewards={rewards} contributions={contributions}
+                  isSignedIn={!!session?.user?.id} role={session?.user?.role} />
                 <StatsCard stats={activity} activityLoading={activityLoading} activityError={activityError} onRetryActivity={refreshActivity} isSignedIn={!!session?.user?.id} />
                 <LeaderboardCard
                   users={leaderboardState.status === 'success' ? leaderboardState.users : []}

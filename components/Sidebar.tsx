@@ -1,10 +1,10 @@
 "use client";
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
-import { ChevronLeft, ChevronRight, Home, LogIn, LogOut, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Home, LogIn, LogOut, X } from 'lucide-react';
 import { useNotifications } from '@/contexts/NotificationContext';
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -31,6 +31,8 @@ function collapsedSnapshot() {
 interface SidebarProps { className?: string; isOpen?: boolean; onClose?: () => void; hideLearnerPathways?: boolean }
 
 export function Sidebar({ className, isOpen: externalOpen = false, onClose, hideLearnerPathways = false }: SidebarProps) {
+  const [folded, setFolded] = useState<string[]>([]);
+  const scrollArea = useRef<HTMLDivElement>(null);
   const collapsed = useSyncExternalStore(subscribeCollapse, collapsedSnapshot, () => false);
   const navigation = useAppNavigation();
   const pathname = usePathname();
@@ -41,6 +43,16 @@ export function Sidebar({ className, isOpen: externalOpen = false, onClose, hide
   const open = navigation?.open ?? externalOpen;
   const setOpen = (value: boolean) => { navigation?.setOpen(value); if (!value) onClose?.(); };
 
+  useEffect(() => {
+    const rail = scrollArea.current;
+    const active = rail?.querySelector('[aria-current="page"]');
+    if (!rail || !active) return;
+    const bounds = rail.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.bottom > bounds.bottom || item.top < bounds.top)
+      rail.scrollTop += item.top - bounds.top - bounds.height / 2;
+  }, [pathname, status, collapsed]);
+
   const toggleCollapse = () => {
     try { window.localStorage.setItem('forge-sidebar-collapsed', String(!collapsed)); }
     catch { return; }
@@ -50,7 +62,7 @@ export function Sidebar({ className, isOpen: externalOpen = false, onClose, hide
   const renderNavigation = (compact: boolean, mobile = false) => {
     const groups = session ? [...navigationGroups.map(group => ({ ...group, items: group.items.filter(item =>
       (item.href !== '/courses/pathways' || (!hideLearnerPathways && canSeeLearnerPathways(session?.user?.role))) &&
-      (item.href !== '/courses/journey' || canSeeLearnerJourney(session?.user?.role))) })), { title: 'Einstellungen', items: utilityNavigation },
+      (item.href !== '/courses/journey' || canSeeLearnerJourney(session?.user?.role))) })), { title: 'Allgemein', items: utilityNavigation },
       ...(['ADMIN', 'MODERATOR'].includes(session?.user?.role ?? '') ? [{ title: 'Moderation', items: moderationNavigation }] : []),
       ...(session?.user?.role === 'ADMIN' ? [{ title: 'Administration', items: adminNavigation }] : [])]
       : status === 'loading' ? [] : [{ title: 'Entdecken', items: [
@@ -69,13 +81,17 @@ export function Sidebar({ className, isOpen: externalOpen = false, onClose, hide
           {compact ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
         </button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+      <div ref={mobile ? undefined : scrollArea} className="studio-rail min-h-0 flex-1 overflow-y-auto px-3 pb-4">
         {session && <NavigationSearch key={JSON.stringify([session.user.id, session.user.role])} collapsed={compact} keyboardShortcut={!mobile} onNavigate={() => setOpen(false)} hideLearnerPathways={hideLearnerPathways} />}
         {status === 'loading' && <p role="status" className={compact ? 'sr-only' : 'px-3 py-3 text-sm text-muted-foreground'}>Anmeldung wird geprüft…</p>}
         <nav aria-label="Hauptnavigation" className="space-y-6">
           {groups.map(group => <div key={group.title}>
-            {!compact && <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{group.title}</p>}
-            <ul className="space-y-1">
+            {!compact && <button type="button" className="studio-group" aria-expanded={!folded.includes(group.title)}
+              onClick={() => setFolded(previous => previous.includes(group.title)
+                ? previous.filter(name => name !== group.title) : [...previous, group.title])}>
+              {group.title}<ChevronDown size={14} aria-hidden="true" />
+            </button>}
+            <ul hidden={!compact && folded.includes(group.title)}>
               {group.items.map(item => {
                 const aliases = 'aliases' in item && Array.isArray(item.aliases) ? item.aliases as string[] : [];
                 const active = isNavigationActive(pathname, item.href, aliases);

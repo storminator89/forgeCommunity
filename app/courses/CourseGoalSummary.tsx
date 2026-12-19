@@ -154,5 +154,5 @@ export function CourseGoalSummary({ actorKey, learner, courses, isLoading, loadE
 
   return learner
     ? <CourseNextStep actorKey={actorKey} courses={courses} isLoading={isLoading} loadError={loadError} goalSummary={summary} onProgressRefresh={refreshGoal} />
-    : <section aria-labelledby={headingId} className="mb-6 min-w-0 rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6">{summary}</section>;
+    : <details className="mb-4 min-w-0 border-b pb-2"><summary className="text-sm font-medium">Privates Lernziel</summary>{summary}</details>;
 }

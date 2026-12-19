@@ -219,16 +219,15 @@ function MissionOverview({ view, viewerId, role }: { view: 'all' | 'saved'; view
   }
 
   return <SpaceShell>
-    <header className={`${styles.surface} ${styles.hero}`}>
+    <header data-mission-heading="" className={`${styles.surface} ${styles.hero}`}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}><LockKeyhole size={14} aria-hidden="true" /> Deine privaten Spaces</p>
         <h1 className="mt-2 text-[clamp(1.65rem,1.1rem+2vw,2.35rem)] font-semibold tracking-tight [overflow-wrap:anywhere]">Space-Missionen</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Eine Idee teilen. Gemeinsam weiterdenken.</p>
       </div>
       <MissionIllustration />
     </header>
     <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-      <p className="text-xs text-muted-foreground">Entdecken & freiwillig mitmachen</p>
+      <p className="text-xs text-muted-foreground">Freiwillige Teilnahme</p>
       <div className={styles.utility}><Button type="button" variant="ghost" size="icon" aria-label="Übersicht aktualisieren" title="Übersicht aktualisieren" onClick={refreshOverview}><RefreshCw size={18} aria-hidden="true" /></Button><FriendlyMotionToggle /></div>
     </div>
     {!signInRequired && <MissionInvitationInbox viewerId={viewerId} role={role} />}

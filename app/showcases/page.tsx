@@ -455,7 +455,7 @@ function ProjectShowcaseForViewer({ session }: { session: Session | null }) {
         <AppHeader><div className="app-header-row"><h1 className="app-header-title">Projekte</h1><div className="app-header-actions"><ThemeToggle /><UserNav /></div></div></AppHeader>
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <PageContainer>
-            <HeroBanner icon={Briefcase} title="Ideen werden Wirklichkeit." description="Entdecke Projekte, bring dich ein und arbeite gemeinsam mit der Community." action={session ? <Button type="button" onClick={() => setIsSubmitDialogOpen(true)}><Plus className="h-4 w-4" aria-hidden="true" />Projekt einreichen</Button> : undefined} />
+            <HeroBanner icon={Briefcase} title="Projektgalerie" action={session ? <Button type="button" onClick={() => setIsSubmitDialogOpen(true)}><Plus className="h-4 w-4" aria-hidden="true" />Projekt einreichen</Button> : undefined} />
 
             <section aria-label="Projekte filtern" className="fc-filter-bar grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1fr)_12rem_auto] sm:items-end">
               <div className="min-w-0"><Label htmlFor="showcase-search" className="mb-2 block">Projekte suchen</Label><div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" /><Input ref={searchRef} id="showcase-search" type="search" maxLength={SHOWCASE_QUERY_LIMIT} value={searchTerm} onChange={event => setSearchTerm(event.target.value)} placeholder="Titel, Beschreibung oder Tag" className="pl-10" /></div></div>

@@ -466,7 +466,7 @@ function ResourceLibraryForViewer({ session }: { session: Session | null }) {
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <ToastContainer position="top-right" />
           <PageContainer>
-            <HeroBanner icon={FolderOpen} title="Gutes Wissen verdient einen Platz." description="Entdecke hilfreiche Links, Werkzeuge und Materialien aus der Community." action={session ? <Button type="button" onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4" aria-hidden="true" />Ressource hinzufügen</Button> : undefined} />
+            <HeroBanner icon={FolderOpen} title="Materialsammlung" action={session ? <Button type="button" onClick={() => setIsDialogOpen(true)}><Plus className="h-4 w-4" aria-hidden="true" />Ressource hinzufügen</Button> : undefined} />
             {session && <div>
               <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                 <DialogContent>
@@ -496,7 +496,7 @@ function ResourceLibraryForViewer({ session }: { session: Session | null }) {
 
             <section aria-labelledby="resource-results-title" className="pt-7">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4"><h2 id="resource-results-title" className="text-xl font-semibold tracking-tight">Ressourcen entdecken</h2><p role="status" className="text-sm tabular-nums text-muted-foreground">{filteredAndSortedResources.length} angezeigt</p></div>
-              {hasMore && (selectedCategory !== 'all' || selectedType !== 'all' || sortBy !== 'newest') && <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Filter und Sortierung gelten für die bisher geladenen Ressourcen. Lade weitere Ressourcen, um zusätzliche Treffer zu sehen.</p>}
+              {hasMore && (selectedCategory !== 'all' || selectedType !== 'all' || sortBy !== 'newest') && <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Filter und Sortierung gelten für die geladenen Ressourcen.</p>}
 
               {isFirstPageLoading ? <div className="mt-6"><PageState kind="loading" title="Ressourcen werden geladen" /></div>
                 : loadError ? <div className="mt-6"><PageState kind="error" title="Ressourcen konnten nicht geladen werden" description="Prüfe deine Verbindung und versuche es erneut." action={<Button type="button" variant="outline" onClick={retryLoad}>Erneut versuchen</Button>} /></div>

@@ -186,8 +186,8 @@ function ScopedPathways({ pathwayId }: { pathwayId?: string }) {
           </nav>
           <header className="fc-detail-header mt-6 flex min-w-0 flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0 max-w-[68ch]">
-              <h2 className="mt-2 break-words text-[clamp(1.65rem,1.1rem+2vw,2.35rem)] font-semibold leading-tight tracking-tight">{pathwayId ? selected?.title ?? 'Dein Lernpfad' : 'Ein Weg durch passende Kurse'}</h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{pathwayId && selected ? selected.description : 'Lernpfade verbinden zwei bis vier veröffentlichte Kurse. Du entscheidest selbst, ob du teilnimmst. Dein Fortschritt und dein Abzeichen sind nur für dich sichtbar.'}</p>
+              <h2 className="mt-2 break-words text-[clamp(1.65rem,1.1rem+2vw,2.35rem)] font-semibold leading-tight tracking-tight">{pathwayId ? selected?.title ?? 'Dein Lernpfad' : 'Lernpfad wählen'}</h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{pathwayId && selected ? selected.description : 'Nur du siehst deinen Fortschritt und deine Abzeichen.'}</p>
             </div>
             <Button type="button" variant="outline" className="self-start whitespace-nowrap sm:self-auto" onClick={() => void load()} disabled={pending}>
               <RefreshCw aria-hidden="true" className="h-4 w-4" />Stand prüfen

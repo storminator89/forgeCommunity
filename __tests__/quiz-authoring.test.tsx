@@ -100,8 +100,8 @@ describe('quiz authoring workbench', () => {
     const onChange = jest.fn(), onSave = jest.fn(), onSubmit = jest.fn(event => event.preventDefault());
     render(<form onSubmit={onSubmit}><QuizEditor initialContent={JSON.stringify(choice())} onSave={onSave} onChange={onChange} /></form>);
     expect(onChange).not.toHaveBeenCalled();
-    await userEvent.click(screen.getByRole('tab', { name: 'Vorschau' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Lösungen anzeigen' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Durchspielen' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Autorenlösung anzeigen' }));
     expect(onChange).not.toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
     expect(onSubmit).not.toHaveBeenCalled();
@@ -110,10 +110,11 @@ describe('quiz authoring workbench', () => {
   test('adds directly by type, announces it and focuses the new question', async () => {
     const onChange = jest.fn();
     render(<QuizEditor initialContent={choice()} onSave={jest.fn()} onChange={onChange} />);
-    await userEvent.selectOptions(screen.getByLabelText('Neue Frage als'), 'MATCHING');
+    await userEvent.selectOptions(screen.getByLabelText('Fragetyp hinzufügen'), 'MATCHING');
     await userEvent.click(screen.getByRole('button', { name: 'Neue Frage' }));
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ questions: [expect.anything(), expect.objectContaining({ type: 'MATCHING' })] }));
-    expect(screen.getAllByLabelText('Frage')[1]).toHaveFocus();
+    expect(screen.getByLabelText('Frage')).toHaveFocus();
+    expect(screen.getByRole('button', { name: /^Frage 2 bearbeiten/ })).toHaveAttribute('aria-current', 'step');
     expect(screen.getByRole('status')).toHaveTextContent('Frage 2 angelegt: Zuordnung');
   });
 
@@ -124,8 +125,11 @@ describe('quiz authoring workbench', () => {
     const copied = onChange.mock.calls.at(-1)[0].questions;
     expect(copied).toHaveLength(2);
     expect(copied[0].id).not.toEqual(copied[1].id);
-    expect(screen.getAllByLabelText('Frage')[1]).toHaveFocus();
+    expect(screen.getByLabelText('Frage')).toHaveFocus();
+    expect(screen.getByRole('button', { name: /^Frage 2 bearbeiten/ })).toHaveAttribute('aria-current', 'step');
     fireEvent.change(screen.getByLabelText('Frage 2, Option 1'), { target: { value: 'Kopie' } });
+    expect(screen.getByLabelText('Frage 2, Option 1')).toHaveValue('Kopie');
+    await userEvent.click(screen.getByRole('button', { name: /^Frage 1 bearbeiten/ }));
     expect(screen.getByLabelText('Frage 1, Option 1')).toHaveValue('Ja');
     expect(original.questions[0]).toEqual(allTypes().questions[0]);
   });
@@ -134,9 +138,11 @@ describe('quiz authoring workbench', () => {
     const quiz = choice(); quiz.questions.push({ id: 'empty', type: 'TEXT_INPUT', question: '', correctAnswer: '' });
     const onChange = jest.fn();
     render(<QuizEditor initialContent={quiz} onSave={jest.fn()} onChange={onChange} />);
+    await userEvent.click(screen.getByText(/vor dem Speichern prüfen/));
     const jump = screen.getByRole('button', { name: 'Frage 2: Der Fragetext fehlt.' });
     jump.focus(); await userEvent.keyboard('{Enter}');
-    expect(screen.getAllByLabelText('Frage')[1]).toHaveFocus();
+    expect(screen.getByLabelText('Frage')).toHaveFocus();
+    expect(screen.getByRole('button', { name: /^Frage 2 bearbeiten/ })).toHaveAttribute('aria-current', 'step');
     screen.getByRole('button', { name: 'Frage 2 nach oben verschieben' }).focus();
     await userEvent.keyboard('{Enter}');
     expect(onChange.mock.calls.at(-1)[0].questions.map((question: QuizQuestion) => question.id)).toEqual(['empty', 'choice']);
@@ -147,7 +153,7 @@ describe('quiz authoring workbench', () => {
     render(<QuizEditor initialContent={choice()} onSave={jest.fn()} />);
     await userEvent.click(screen.getByRole('button', { name: 'Frage 1 löschen' }));
     expect(screen.getByRole('button', { name: 'Neue Frage' })).toHaveFocus();
-    expect(screen.getByText('Füge mindestens eine Frage hinzu.')).toBeInTheDocument();
+    expect(screen.getByText('Wähle einen Fragetyp und füge deine erste Frage hinzu.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Rückgängig' }));
     expect(screen.getByLabelText('Frage')).toHaveFocus();
     expect(screen.getByLabelText('Frage 1, Option 1')).toHaveValue('Ja');
@@ -161,28 +167,45 @@ describe('strictly local author rehearsal', () => {
     try {
       // Match the real course editor: an enclosing live-save form has a submit
       // button, so Enter in a rehearsal answer would otherwise save the course.
-      render(<form onSubmit={onSubmit}><QuizAuthorPreview content={allTypes()} /><button type="submit">Speichern</button></form>);
+      render(<form onSubmit={onSubmit}><QuizAuthorPreview courseId="test-course" content={allTypes()} /><button type="submit">Speichern</button></form>);
       expect(screen.queryByText('Geheime Lösung')).not.toBeInTheDocument();
       expect(screen.queryByText('Berlin')).not.toBeInTheDocument();
       expect(screen.queryByText('Interne Erklärung')).not.toBeInTheDocument();
+      const next = () => userEvent.click(screen.getByRole('button', { name: 'Weiter' }));
+      const back = () => userEvent.click(screen.getByRole('button', { name: 'Zurück' }));
       await userEvent.click(screen.getByRole('radio', { name: 'Ja' }));
+      await next();
       await userEvent.click(screen.getByRole('checkbox', { name: 'Rot' }));
       await userEvent.click(screen.getByRole('checkbox', { name: 'Blau' }));
+      await next();
       await userEvent.click(screen.getByRole('radio', { name: 'Wahr' }));
-      await userEvent.type(screen.getByRole('textbox', { name: 'Vorschauantwort zu Frage 4' }), 'beliebige Antwort');
-      await userEvent.type(screen.getByRole('textbox', { name: 'Vorschauantwort zu Frage 4' }), '{enter}');
+      await next();
+      await userEvent.type(screen.getByRole('textbox', { name: 'Deine Antwort' }), 'beliebige Antwort');
+      await userEvent.type(screen.getByRole('textbox', { name: 'Deine Antwort' }), '{enter}');
+      await next();
       await userEvent.type(screen.getByRole('textbox', { name: 'Hauptstadt' }), 'beliebige Stadt');
       await userEvent.type(screen.getByRole('textbox', { name: 'Hauptstadt' }), '{enter}');
-      await userEvent.type(screen.getByRole('textbox', { name: 'Frage 6, Lücke 1' }), 'eins');
-      await userEvent.type(screen.getByRole('textbox', { name: 'Frage 6, Lücke 1' }), '{enter}');
-      await userEvent.type(screen.getByRole('textbox', { name: 'Frage 6, Lücke 2' }), 'zwei');
-      expect(screen.getByRole('status')).toHaveTextContent('6 von 6 Vorschaufragen beantwortet');
+      await next();
+      await userEvent.type(screen.getByRole('textbox', { name: 'Lücke 1' }), 'eins');
+      await userEvent.type(screen.getByRole('textbox', { name: 'Lücke 1' }), '{enter}');
+      await userEvent.type(screen.getByRole('textbox', { name: 'Lücke 2' }), 'zwei');
+      expect(screen.getByRole('progressbar', { name: '6 von 6 Fragen beantwortet' })).toHaveAttribute('value', '6');
       expect(screen.queryByRole('button', { name: /abgeben|prüfen|beenden/i })).not.toBeInTheDocument();
-      await userEvent.click(screen.getByRole('button', { name: 'Lösungen anzeigen' }));
-      expect(within(screen.getByRole('generic', { name: 'Lösung für Frage 4' })).getByText('Geheime Lösung')).toBeInTheDocument();
+      await back();
+      await back();
+      expect(screen.getByLabelText('Deine Antwort')).toHaveValue('beliebige Antwort');
+      await userEvent.click(screen.getByRole('button', { name: 'Autorenlösung anzeigen' }));
+      expect(within(screen.getByLabelText('Autorenlösung für Frage 4')).getByText('Geheime Lösung')).toBeInTheDocument();
+      await back();
+      expect(screen.getByRole('button', { name: 'Autorenlösung anzeigen' })).toHaveAttribute('aria-pressed', 'false');
+      await back();
+      await back();
+      expect(screen.queryByText('Interne Erklärung')).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Autorenlösung anzeigen' }));
       expect(screen.getByText('Interne Erklärung')).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Antworten zurücksetzen' }));
-      expect(screen.getByRole('status')).toHaveTextContent('0 von 6');
+      expect(screen.getByRole('progressbar', { name: '0 von 6 Fragen beantwortet' })).toHaveAttribute('value', '0');
+      expect(screen.queryByText('Interne Erklärung')).not.toBeInTheDocument();
       expect(fetchMock).not.toHaveBeenCalled();
       expect(onSubmit).not.toHaveBeenCalled();
     } finally { fetchMock.mockRestore(); }
@@ -190,19 +213,29 @@ describe('strictly local author rehearsal', () => {
 
   test('changed source content resets local answers and hides revealed solutions', async () => {
     const quiz = choice();
-    const { rerender } = render(<QuizAuthorPreview content={quiz} />);
+    const { rerender } = render(<QuizAuthorPreview courseId="test-course" content={quiz} />);
     await userEvent.click(screen.getByRole('radio', { name: 'Ja' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Lösungen anzeigen' }));
-    rerender(<QuizAuthorPreview content={{ ...quiz, passingScore: 80 }} />);
-    expect(screen.getByRole('status')).toHaveTextContent('0 von 1');
-    expect(screen.getByRole('button', { name: 'Lösungen anzeigen' })).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(screen.getByRole('button', { name: 'Autorenlösung anzeigen' }));
+    rerender(<QuizAuthorPreview courseId="test-course" content={{ ...quiz, passingScore: 80 }} />);
+    expect(screen.getByRole('progressbar', { name: '0 von 1 Fragen beantwortet' })).toHaveAttribute('value', '0');
+    expect(screen.getByRole('button', { name: 'Autorenlösung anzeigen' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the live preview hides the previous solution when the selected question changes', async () => {
+    const quiz = allTypes();
+    const { rerender } = render(<QuizAuthorPreview courseId="test-course" content={quiz} singleQuestion activeQuestionId="short" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Autorenlösung anzeigen' }));
+    expect(screen.getByText('Geheime Lösung')).toBeInTheDocument();
+    rerender(<QuizAuthorPreview courseId="test-course" content={quiz} singleQuestion activeQuestionId="choice" />);
+    expect(screen.queryByText('Interne Erklärung')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Autorenlösung anzeigen' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('disabled preview prevents answer changes and malformed content preserves source', () => {
-    const { rerender } = render(<QuizAuthorPreview content={allTypes()} disabled />);
-    expect(screen.getByRole('textbox', { name: 'Vorschauantwort zu Frage 4' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Lösungen anzeigen' })).toBeDisabled();
-    rerender(<QuizAuthorPreview content="{broken" />);
+    const { rerender } = render(<QuizAuthorPreview courseId="test-course" content={allTypes()} singleQuestion activeQuestionId="short" disabled />);
+    expect(screen.getByRole('textbox', { name: 'Deine Antwort' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Autorenlösung anzeigen' })).toBeDisabled();
+    rerender(<QuizAuthorPreview courseId="test-course" content="{broken" />);
     expect(screen.getByRole('alert')).toHaveTextContent('Der gespeicherte Inhalt bleibt erhalten');
   });
 });

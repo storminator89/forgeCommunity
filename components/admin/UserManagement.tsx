@@ -304,7 +304,7 @@ function ScopedUserManagement({ viewerId }: { viewerId: string }) {
     </header>
 
     <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,23rem)]">
-      <section aria-labelledby="users-heading" className="fc-section-card space-y-4">
+      <section aria-labelledby="users-heading" className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><h2 id="users-heading" className="text-xl font-semibold text-foreground">Benutzer</h2>
             <p role="status" className="text-sm text-muted-foreground">{filteredUsers.length} von {users.length} Konten</p></div>
@@ -324,10 +324,10 @@ function ScopedUserManagement({ viewerId }: { viewerId: string }) {
         {actionError && <p role="alert" className="rounded-xl border border-destructive/40 p-4 text-sm text-destructive">{actionError}</p>}
         {loadState === 'ready' && (filteredUsers.length ?
           <div className="min-w-0 space-y-2">
-            <p id="users-table-scroll-hint" className="text-xs text-muted-foreground 2xl:hidden">Weitere Spalten: wischen oder Pfeiltasten.</p>
+            <p id="users-table-scroll-hint" className="text-xs text-muted-foreground 2xl:hidden">Weitere Spalten: seitlich scrollen.</p>
             <div role="region" aria-label="Benutzerliste, horizontal verschiebbar" aria-describedby="users-table-scroll-hint" tabIndex={0} className="max-w-full overflow-x-auto rounded-xl border border-border bg-card focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
             <table className="w-full min-w-[690px] text-left text-sm">
-              <thead className="border-b border-border bg-muted/40 text-xs font-semibold uppercase tracking-wide text-muted-foreground"><tr>
+              <thead className="border-b border-border bg-muted/40 text-xs font-semibold text-muted-foreground"><tr>
                 <th scope="col" className="px-4 py-3">Benutzer</th><th scope="col" className="px-4 py-3">Kontakt</th>
                 <th scope="col" className="px-4 py-3">Rolle</th><th scope="col" className="px-4 py-3">Aktivität</th>
                 <th scope="col" className="px-4 py-3 text-right">Aktionen</th>

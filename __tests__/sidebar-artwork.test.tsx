@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { Sidebar } from '@/components/Sidebar';
 
 let mockRole = 'USER';
-jest.mock('next-auth/react', () => ({ useSession: () => ({ data: { user: { name: 'Artwork QA', role: mockRole } } }), signOut: jest.fn() }));
+jest.mock('next-auth/react', () => ({ useSession: () => ({ status: 'authenticated', data: { user: { id: 'artwork-qa', name: 'Artwork QA', role: mockRole } } }), signOut: jest.fn() }));
 jest.mock('next/navigation', () => ({ usePathname: () => '/community', useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('@/contexts/NotificationContext', () => ({ useNotifications: () => ({ unreadCount: 7 }) }));
 
@@ -17,7 +17,10 @@ test.each(['USER', 'MODERATOR', 'ADMIN'])('line icons preserve %s role filters, 
     expect(link).toHaveAccessibleName();
     expect(link).toHaveClass('min-h-11');
     const image = link.querySelector('[data-navigation-icon]');
-    expect(image).toHaveAttribute('aria-hidden', 'true');
+    // Journey and SSO use the inline Lucide fallback.
+    const glyph = ['/courses/journey', '/admin/authentication'].includes(link.getAttribute('href') ?? '')
+      ? link.querySelector('svg') : image;
+    expect(glyph).toHaveAttribute('aria-hidden', 'true');
     expect(link.querySelector('img')).toBeNull();
   }
   expect(within(navigation).getByRole('link', { name: 'Community' })).toHaveAttribute('aria-current', 'page');
@@ -48,4 +51,15 @@ test('drawer links retain their labels and close the drawer when selected', () =
   expect(community.querySelector('[data-navigation-icon]')).toHaveAttribute('aria-hidden', 'true');
   fireEvent.click(community);
   expect(onClose).toHaveBeenCalledTimes(1);
+});
+
+test('each menu group can be collapsed and reopened independently', () => {
+  render(<Sidebar />);
+  const group = screen.getByRole('button', { name: 'Entdecken' });
+  fireEvent.click(group);
+  expect(group).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('link', { name: 'Mitglieder' })).toBeNull();
+  expect(screen.getByRole('link', { name: 'Kurse' })).toBeVisible();
+  fireEvent.click(group);
+  expect(screen.getByRole('link', { name: 'Mitglieder' })).toBeVisible();
 });

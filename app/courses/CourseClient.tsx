@@ -274,7 +274,7 @@ function ScopedCourseClient({ session }: { session: NonNullable<ReturnType<typeo
         </AppHeader>
         <main id="page-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto">
           <PageContainer>
-            <HeroBanner icon={GraduationCap} title="Wissen teilen. Neues lernen." description="Finde deinen nächsten Kurs und wachse mit der Community." action={creatorPerspective ? <Button asChild><Link href="/courses/new"><Plus className="h-4 w-4" aria-hidden="true" />Neuer Kurs</Link></Button> : undefined} />
+            <HeroBanner icon={GraduationCap} title="Kurse entdecken" action={creatorPerspective ? <Button asChild><Link href="/courses/new"><Plus className="h-4 w-4" aria-hidden="true" />Neuer Kurs</Link></Button> : undefined} />
             <CourseGoalSummary key={JSON.stringify([session.user.id, session.user.role])} actorKey={JSON.stringify([session.user.id, session.user.role])} learner={session.user.role === 'USER'} courses={courses} isLoading={isLoading} loadError={loadError} />
             <section aria-labelledby="course-directory-title" className="min-w-0">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">

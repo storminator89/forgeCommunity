@@ -223,7 +223,8 @@ function ScopedJourney({ signInHref }: { signInHref: string }) {
     <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <AppHeader><div className="app-header-row"><h1 className="app-header-title">Mein Lernweg</h1><div className="app-header-actions"><ThemeToggle /><UserNav /></div></div></AppHeader>
       <main id="page-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-4 sm:px-6 sm:pt-6">
+        <div className="fc-page-container mx-auto w-full max-w-5xl">
+          <div className="fc-hero"><div className="fc-hero-copy"><h2>Deine Kurse</h2></div></div>
           <nav aria-label="Brotkrumen" className="text-sm text-muted-foreground"><Link href="/courses" className="inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">Kurse</Link><span className="mx-2" aria-hidden="true">/</span><span aria-current="page" className="text-foreground">Mein Lernweg</span></nav>
 
           {courses === null && !courseError && <div className="mt-4"><PageState kind="loading" title="Deine Kurse werden geladen" /></div>}
@@ -231,7 +232,7 @@ function ScopedJourney({ signInHref }: { signInHref: string }) {
           {courses?.length === 0 && <section className="mt-4 rounded-2xl border border-dashed bg-card px-6 py-6 text-center" role="status" aria-live="polite">
             {mascotVisible && <div className="mx-auto mb-3 w-fit"><SparkEntryFigure /></div>}
             <h2 className="text-base font-semibold">Wähle deinen ersten Kurs</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">Hier erscheinen deine angemeldeten Kurse anderer Lehrkräfte.</p>
+
             <div className="mt-5 flex justify-center"><Button asChild className="h-auto min-h-11 max-w-full whitespace-normal py-2"><Link href="/courses">Kurse entdecken</Link></Button></div>
           </section>}
           {courses && courses.length > 0 && <div className="mt-3 space-y-4">

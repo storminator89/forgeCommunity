@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792195200000,
+      "tag": "0000_forgecommunity",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792337049585,
+      "tag": "0001_oauth_login_transactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792343760000,
+      "tag": "0002_oauth_provider_configuration",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797696000000,
+      "tag": "0003_community_interactions",
+      "breakpoints": true
+    }
+  ]
+}

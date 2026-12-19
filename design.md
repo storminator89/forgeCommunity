@@ -111,3 +111,8 @@ Persisted project/resource colors and authored third-party content keep their ow
 For each changed page, check light/dark mode at desktop and 320/375/414/768 widths, keyboard-only navigation, focus visibility, zoom to 200%, long German strings, empty/loading/error states, reduced motion, and no horizontal document scroll. Run repository lint, typecheck, focused tests, and the full test/build checks when dependencies and environment permit. Record any checks that cannot run; do not infer a pass.
 
 No production file deletions are part of this design system. Record the actual source, type, behavioral and browser checks performed; a design skill is guidance, not proof of a functional or accessibility audit. Existing product behavior stays intact.
+
+
+## October 23 — Hallmark 2 task-first refinement
+
+Use compact section headings with inline actions, without repeated promotional subtitles. The topbar is orientation; the content heading names the actual task. The community composer and feed lead, with private milestones in the activity column. Directory filters sit in a quiet tinted toolbar; administrative tables have one containment layer. Learning, consent, retention, publication and error facts remain at their relevant decisions. Optional detailed instructions use native disclosures. Shared radii and spacing are reused, hover/focus show affordance, button press feedback respects reduced motion. Preserve every route and data workflow. Inter and the petrol/mint identity remain the locked brand.

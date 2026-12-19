@@ -200,7 +200,7 @@ function SkillDirectoryForViewer({ viewerId, sessionLoading, queryFromUrl, viewF
       <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
         <ToastContainer position="top-right" />
         <div className="fc-page-container mx-auto w-full max-w-[1440px]">
-          <HeroBanner title="Fähigkeiten verbinden." description="Finde Menschen mit passenden Kenntnissen und bring deine eigenen Stärken ein." icon={PageBannerIcon} />
+          <HeroBanner title="Fähigkeiten" icon={PageBannerIcon} />
           <Tabs value={viewerId ? activeView : 'community'} onValueChange={value => {
             setActiveView(value as 'own' | 'community');
             const url = new URL(window.location.href);

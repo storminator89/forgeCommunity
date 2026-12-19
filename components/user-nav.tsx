@@ -1,5 +1,7 @@
 "use client"
 
+import { useNotifications } from "@/contexts/NotificationContext"
+import { Bell } from "lucide-react"
 import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -49,6 +51,7 @@ export function useSignInHref() {
 export function UserNav() {
   const { data: session, status } = useSession()
   const signInHref = useSignInHref()
+  const { unreadCount } = useNotifications()
 
   if (status === 'loading') return <span className="flex h-11 w-11 items-center justify-center" role="status">
     <span className="h-8 w-8 rounded-full bg-muted" aria-hidden="true" />
@@ -59,7 +62,13 @@ export function UserNav() {
   </Button>
 
   // A different account or role must never inherit an open private menu.
-  return <AccountMenu key={JSON.stringify([session.user.id, session.user.role])} session={session} />
+  return <>
+    <Link href="/notifications" className="studio-bell" aria-label={unreadCount ? 'Benachrichtigungen, ' + unreadCount + ' ungelesen' : 'Benachrichtigungen'}>
+      <Bell size={19} aria-hidden="true" />
+      {unreadCount > 0 && <span aria-hidden="true" />}
+    </Link>
+    <AccountMenu key={JSON.stringify([session.user.id, session.user.role])} session={session} />
+  </>
 }
 
 function AccountMenu({ session }: { session: Session }) {

@@ -18,7 +18,7 @@ export function PersonalProgressDashboard({ rewards, contributions, isSignedIn, 
       <h2 id="personal-progress-dashboard-title" className="text-lg font-semibold tracking-tight">Deine Meilensteine</h2>
       <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />Nur für dich</p>
     </header>
-    <div className="grid min-w-0 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+    <div className="grid min-w-0 divide-y divide-border">
       <PersonalProgressCard summary={rewards.summary} loading={rewards.loading} error={rewards.error}
         isSignedIn={isSignedIn} role={role} onRefresh={rewards.refresh} rewardMoment={rewards.rewardMoment} />
       <ContributionMilestonesCard summary={contributions.summary} loading={contributions.loading} error={contributions.error}

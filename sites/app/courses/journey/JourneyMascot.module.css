@@ -1,0 +1,15 @@
+/* Size the articulated atlas without moving or scaling the entire bitmap. */
+.mascot {
+  position: relative;
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .mascot {
+    width: 7rem;
+    height: 7rem;
+  }
+}

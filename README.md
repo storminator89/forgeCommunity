@@ -11,7 +11,7 @@ German interface.
 
 [Product gallery](#product-gallery) · [Quick start](#quick-start) ·
 [Local development](#local-development) · [Documentation](#documentation) ·
-[Contributing](#contributing)
+[Contributing](#contributing) · [Hosted edition](sites/README.md)
 
 <a name="screenshots"></a>
 

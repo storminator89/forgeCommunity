@@ -6,9 +6,9 @@
   --space-lg: 2rem;
   --space-xl: 3rem;
   --radius-control: .75rem;
-  --radius-panel: 1.125rem;
+  --radius-panel: 1rem;
   --radius-banner: 1.25rem;
-  --shadow-surface: 0 4px 24px -12px hsl(var(--foreground) / .13);
+  --shadow-surface: none;
   --shadow-control: 0 3px 12px -6px hsl(var(--foreground) / .15);
   --hero-start: 183 65% 95%;
   --hero-middle: 211 87% 94%;
@@ -24,6 +24,9 @@
   --ease-in: cubic-bezier(.7, 0, .84, 0);
   --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --dur-short: 180ms;
+  --dur-micro: 120ms;
+  --content-width: 1440px;
+  --space-compact: .75rem;
 }
 .dark {
   --hero-start: 188 43% 17%;

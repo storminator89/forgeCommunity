@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-10-23",
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "app",
+    "theme": "ForgeCommunity locked brand",
+    "signature": "Task-first community feed and learning workspace",
+    "prompt": "Remove redundant hints and make the app an experience",
+    "verification": {
+      "build": "passed before final review refinements; final packaging rebuild required",
+      "responsive": "12 authenticated local routes at 320,375,414,768,1440; 60 checks passed before final refinements",
+      "hallmark": "0 FAIL, 4 craft WARN on shared source and public home",
+      "tests": "34 passed; 5 pre-existing header mock failures (usePathname missing)",
+      "review": "subagent; 3 findings addressed"
+    }
+  },
+  {
     "date": "2026-10-17",
     "scope": "app",
     "macrostructure": "discovery workbench",

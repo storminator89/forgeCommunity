@@ -12,7 +12,6 @@ export function MissionSelector() {
     <div className={styles.utilities}><Link href="/courses" prefetch={false}><ArrowLeft aria-hidden="true" />Zu den Kursen</Link></div>
     <section className={styles.selector} aria-labelledby="mission-selector-title">
       <h2 id="mission-selector-title">Fall wählen</h2>
-      <p className={styles.selectorLead}>Entscheide. Sieh die Folge.</p>
       <div className={styles.missionChoices}>
         {availableMissions.map(mission => <Link href={mission.href} prefetch={false} key={mission.key} className={styles.missionCard}>
           <div className={styles.missionCardVisual} aria-hidden="true">

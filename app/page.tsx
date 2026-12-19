@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { navigationArtwork } from '@/lib/navigation-artwork';
 import { ArrowUpRight, BookOpen, Briefcase, Calendar, GraduationCap, MessageSquare, Users } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { ForgeWorkbench } from '@/components/landing/ForgeWorkbench';
@@ -44,8 +45,8 @@ export default function Home() {
       <main id="page-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="home-title">
           <div className={styles.heroCopy}>
-            <h1 id="home-title" className={styles.title}>Lernen.<br />Machen.<br />Weitergeben.</h1>
-            <p className={styles.intro}>Entdecke Kurse, teile dein Wissen und bring dein nächstes Projekt weiter.</p>
+            <h1 id="home-title" className={styles.title}>Lernen.<br /><span>Machen.</span><br />Weitergeben.</h1>
+            <p className={styles.intro}>Kurse, Menschen und Ideen für dein nächstes Projekt.</p>
             <div className={styles.heroActions}>
               <Link className={styles.primaryAction} href={session ? '/community' : '/register'}>
                 {session ? 'Zur Community' : 'Konto erstellen'}
@@ -65,7 +66,7 @@ export default function Home() {
           <nav aria-label="Bereiche" className={styles.areaGrid}>
             {areas.map(area => (
               <Link key={area.href} href={session ? area.href : `/login?callbackUrl=${encodeURIComponent(area.href)}`} className={styles.areaLink}>
-                <area.icon className={styles.areaIcon} size={24} aria-hidden="true" />
+                <img className={styles.areaIcon} src={'/images/navigation/' + navigationArtwork[area.href as keyof typeof navigationArtwork] + '.webp'} width="48" height="48" alt="" />
                 <span className={styles.areaCopy}>
                   <span className={styles.areaTitle}>{area.title}</span>
                   <span className={styles.areaDescription}>{area.description}</span>

@@ -246,7 +246,7 @@ export default function Members() {
 
         <main ref={mainRef} onScroll={event => setShowScrollTop(event.currentTarget.scrollTop > 400)} id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <PageContainer>
-            <HeroBanner icon={Users} title="Lerne die Community kennen." description="Entdecke die Menschen hinter den Ideen. Vernetze dich und lerne von anderen." action={!isLoading && !loadError ? <div className="flex items-center gap-3 rounded-xl bg-card/80 px-4 py-3"><div className="flex -space-x-2" aria-hidden="true">{members.slice(0, 3).map(member => <Avatar key={member.id} className="h-9 w-9 border-2 border-card"><AvatarImage src={member.image} alt="" /><AvatarFallback className="bg-accent text-xs">{member.name.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>)}</div><span className="text-sm font-medium">{members.length} {members.length === 1 ? 'Mitglied' : 'Mitglieder'}</span></div> : undefined} />
+            <HeroBanner icon={Users} title="Menschen entdecken" action={!isLoading && !loadError ? <div className="flex items-center gap-3 rounded-xl bg-card/80 px-4 py-3"><div className="flex -space-x-2" aria-hidden="true">{members.slice(0, 3).map(member => <Avatar key={member.id} className="h-9 w-9 border-2 border-card"><AvatarImage src={member.image} alt="" /><AvatarFallback className="bg-accent text-xs">{member.name.slice(0, 2).toUpperCase()}</AvatarFallback></Avatar>)}</div><span className="text-sm font-medium">{members.length} {members.length === 1 ? 'Mitglied' : 'Mitglieder'}</span></div> : undefined} />
             <div className="fc-member-layout">
             <section aria-labelledby="member-results-title">
               <div className="fc-filter-bar grid min-w-0 gap-3 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
@@ -265,7 +265,7 @@ export default function Members() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="max-h-[min(60dvh,24rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto">
                       <div className="border-b p-2">
-                        <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">Skills</p>
+                        <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">Skills</p>
                         {uniqueSkills.length === 0 && <p className="px-2 pb-2 text-sm text-muted-foreground">Keine Skills vorhanden</p>}
                         {uniqueSkills.map(skill => (
                           <DropdownMenuCheckboxItem key={skill} checked={selectedSkills.includes(skill)}
@@ -276,7 +276,7 @@ export default function Members() {
                         ))}
                       </div>
                       <div className="p-2">
-                        <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">Rollen</p>
+                        <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">Rollen</p>
                         {uniqueRoles.length === 0 && <p className="px-2 pb-2 text-sm text-muted-foreground">Keine Rollen vorhanden</p>}
                         {uniqueRoles.map(role => (
                           <DropdownMenuCheckboxItem key={role} checked={selectedRoles.includes(role)}
@@ -374,7 +374,7 @@ export default function Members() {
               {selectedMember.title && <p className="mt-4 text-sm text-muted-foreground">{selectedMember.title}</p>}
               <Button asChild className="mt-5 w-full"><Link href={'/profile/' + selectedMember.id}>Profil ansehen<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link></Button>
               <h3>Über</h3><dl className="grid grid-cols-2 gap-2"><div className="rounded-xl bg-muted/60 p-3"><dt className="text-xs text-muted-foreground">Mitglied seit</dt><dd className="mt-2 text-sm font-medium">{format(new Date(selectedMember.joinedAt), 'MMM yyyy', { locale: de })}</dd></div><div className="rounded-xl bg-muted/60 p-3"><dt className="text-xs text-muted-foreground">Follower</dt><dd className="mt-2 text-sm font-medium">{selectedMember.followers}</dd></div></dl>
-              <h3>Interessen & Skills</h3>{selectedMember.skills.length > 0 ? <div className="flex flex-wrap gap-2">{selectedMember.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}</div> : <SurfaceCard className="bg-muted/30 p-5 text-center"><Briefcase className="mx-auto mb-3 h-5 w-5 text-muted-foreground" aria-hidden="true" /><p className="text-sm">Noch keine Skills hinterlegt</p><p className="mt-2 text-xs leading-relaxed text-muted-foreground">Dieses Mitglied hat noch keine Skills angegeben.</p></SurfaceCard>}
+              <h3>Interessen & Skills</h3>{selectedMember.skills.length > 0 ? <div className="flex flex-wrap gap-2">{selectedMember.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}</div> : <SurfaceCard className="border-0 bg-transparent px-0 py-4 shadow-none"><Briefcase className="mx-auto mb-3 h-5 w-5 text-muted-foreground" aria-hidden="true" /><p className="text-sm">Noch keine Skills hinterlegt</p></SurfaceCard>}
             </aside>}
             </div>
           </PageContainer>

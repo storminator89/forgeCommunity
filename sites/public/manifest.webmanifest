@@ -1,0 +1,40 @@
+{
+  "name": "ForgeCommunity",
+  "short_name": "Forge",
+  "description": "Austausch, Kurse und Projekte in deiner Community.",
+  "lang": "de",
+  "id": "/",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#122639",
+  "theme_color": "#122639",
+  "icons": [
+    {
+      "src": "/images/app/forge-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/app/forge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Community",
+      "url": "/community"
+    },
+    {
+      "name": "Kurse",
+      "url": "/courses"
+    },
+    {
+      "name": "Chat",
+      "url": "/chat"
+    }
+  ]
+}

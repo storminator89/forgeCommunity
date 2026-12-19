@@ -366,7 +366,7 @@ function AccountSettings({ userId }: { userId: string }) {
 
         <main id="page-content" tabIndex={-1} aria-busy={isLoading} className="min-w-0 flex-1 overflow-y-auto">
           <div className="fc-page-container mx-auto max-w-4xl space-y-6">
-          <HeroBanner title="Dein Profil. Deine Einstellungen." description="Verwalte dein Konto, deine Fähigkeiten und deine persönlichen Einstellungen." icon={PageBannerIcon} />
+          <HeroBanner title="Dein Profil" icon={PageBannerIcon} />
             {isLoading ? <PageState kind="loading" title="Einstellungen werden geladen" /> : loadError ? <PageState kind="error" title="Einstellungen konnten nicht geladen werden" description={loadError} action={<Button variant="outline" onClick={() => window.location.reload()}>Erneut laden</Button>} /> : (
             <Suspense fallback={<PageState kind="loading" title="Einstellungen werden geladen" />}>
             <SettingsTabs>

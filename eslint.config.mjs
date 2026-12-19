@@ -24,6 +24,7 @@ export default defineConfig([
     '.next/**',
     'out/**',
     'build/**',
+    'sites/**',
     'coverage/**',
     'node_modules/**',
     // Checked-in upstream distribution; its one modified utility is covered

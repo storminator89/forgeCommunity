@@ -48,8 +48,8 @@ function NextStepFrame({ children, busy = false, goalSummary }: { children: Reac
   const headingId = useId();
   return <section aria-labelledby={headingId} aria-busy={busy} className="mb-6 min-w-0 [overflow-wrap:anywhere] rounded-2xl border border-primary/20 bg-card p-5 shadow-sm sm:p-6">
     <div className="flex min-w-0 items-center gap-2 text-primary"><Compass aria-hidden="true" className="size-5 shrink-0" /><h2 id={headingId} className="text-lg font-semibold tracking-tight">Dein nächster Schritt</h2></div>
-    {goalSummary}
     {children}
+    <details className="mt-3 border-t"><summary className="text-sm font-medium">Privates Lernziel</summary>{goalSummary}</details>
     <nav aria-label="Freiwillige nächste Schritte" className="mt-4 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 border-t pt-3">
       <span className="text-xs text-muted-foreground">Wenn du möchtest:</span>
       <Link prefetch={false} href="/community/missions" className={textLink}>Missionen entdecken</Link>

@@ -7,7 +7,7 @@ export function PageState({ kind = 'empty', title, description, action }: {
 }) {
   const Icon = kind === 'loading' ? Loader2 : kind === 'error' ? TriangleAlert : Search;
   return (
-    <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center"
+    <div data-state={kind} className="studio-state px-6 py-12 text-center"
       role={kind === 'error' ? 'alert' : 'status'} aria-live="polite">
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-primary">
         <Icon className={`h-5 w-5 ${kind === 'loading' ? 'animate-spin' : ''}`} />

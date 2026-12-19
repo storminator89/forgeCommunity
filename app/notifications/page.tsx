@@ -59,11 +59,11 @@ export default function NotificationsPage() {
 
         <main id="page-content" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto">
           <div className="fc-page-container mx-auto w-full max-w-4xl">
-          <HeroBanner title="Was gibt es Neues?" description="Deine Nachrichten und Neuigkeiten aus der Community an einem Ort." icon={PageBannerIcon} />
-            <div className="fc-section-card flex flex-wrap items-end justify-between gap-4">
+          <HeroBanner title="Neuigkeiten" icon={PageBannerIcon} />
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-5">
               <div>
 
-                <p className="mt-2 text-sm text-muted-foreground" role="status">{unreadCount === 0 ? 'Du bist auf dem aktuellen Stand.' : `${unreadCount} ungelesene ${unreadCount === 1 ? 'Benachrichtigung' : 'Benachrichtigungen'}`}</p>
+                <p className="mt-2 text-sm text-muted-foreground" role="status">{unreadCount === 0 ? 'Alles gelesen' : `${unreadCount} ungelesene ${unreadCount === 1 ? 'Benachrichtigung' : 'Benachrichtigungen'}`}</p>
               </div>
               <Button type="button" variant="outline" size="sm" disabled={unreadCount === 0} onClick={() => markAllAsRead()}>
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />Alle als gelesen markieren

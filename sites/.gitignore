@@ -1,0 +1,161 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build/*
+# Authored Sites integration source, required to rebuild a clean checkout.
+!/build/sites-worker.ts
+!/build/sites-vite-plugin.ts
+!/build/sites-vite-plugin.LICENSE
+!/build/connector-preview-plugin.mjs
+!/build/connector-preview-worker.mjs
+
+.bolt
+.idx
+.nix
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env
+.env.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma
+/prisma/*.db
+
+# IDEs and editors
+/.idea
+/.vscode
+*.swp
+*.swo
+*~
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+out
+playwright-report/
+test-results/
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+# Comment in the public line in if your project uses Gatsby and not Next.js
+# https://nextjs.org/blog/next-9-1#public-directory-support
+# public
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Ignore uploaded images
+public/images/uploads/*
+
+# But keep the uploads directory
+!public/images/uploads/.gitkeep
+
+# yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+# Private runtime attachments
+/private/
+/data/
+/.image-db-provider
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+/.sites-runtime/
+*.sqlite3
+
+# Generated self-hosted H5P player
+/public/h5p-runtime/
+# Disposable HTTP smoke credentials, never part of an application release.
+h5p-smoke-fixture.json
+
+/.vinext/
+/.wrangler/
+/generated/prisma/
+.env.*
+!.env.example

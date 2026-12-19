@@ -44,7 +44,7 @@ export function ForgeWorkbench() {
       </div>
       <button type="button" className={styles.motionButton} disabled={reducedMotion} onClick={() => setReplay(value => value + 1)} aria-label={reducedMotion ? 'Illustration bewegen (reduzierte Bewegung aktiv)' : 'Illustration bewegen'}>
         <RotateCw size={15} aria-hidden="true" />
-        <span>{reducedMotion ? 'Bewegung reduziert' : 'Illustration bewegen'}</span>
+        <span className="sr-only">{reducedMotion ? 'Bewegung reduziert' : 'Illustration bewegen'}</span>
       </button>
     </div>
   );

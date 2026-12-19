@@ -371,3 +371,27 @@
 .areaLink { padding: var(--space-md); border: 1px solid hsl(var(--border)); border-radius: var(--radius-panel); background: hsl(var(--card)); box-shadow: var(--shadow-surface); }
 .footer { border-top: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
 @media (max-width: 767px) { .hero { padding: var(--space-md); } .areaLink { padding: var(--space-sm); } }
+
+
+/* Hallmark v2 · concise directory labels with comfortable touch targets. */
+.motionButton { min-height: 44px; min-width: 44px; justify-content: center; }
+.areaTitle { overflow-wrap: break-word; min-width: 0; }
+@media (max-width: 480px) {
+  .areaDescription { display: none; }
+  .areaLink { min-height: 72px; }
+}
+
+.hero {
+  background: linear-gradient(115deg,hsl(var(--card)),hsl(var(--accent)));
+  border: 1px solid hsl(var(--border));
+  box-shadow: var(--shadow-surface);
+  margin-top: 0;
+}
+.title span { color: hsl(var(--primary)); }
+.areaLink { grid-template-columns: 3rem minmax(0,1fr) auto; align-items:center; }
+.areaIcon { width:3rem; height:3rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .areaIcon { transition: transform .24s var(--ease-out); }
+  .areaLink:hover .areaIcon { transform: translateY(-3px) rotate(-5deg); }
+}
+@media (max-width:480px) { .title { font-size:clamp(2rem,10vw,3rem); } }
